@@ -1,8 +1,16 @@
 # ⛏️ Minecraft AFK Bot
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/Node.js-Runtime-339933?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Node.js-Runtime-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Mineflayer-2.37.1-green?style=for-the-badge](https://img.shields.io/badge/Mineflayer-2.37.1-green?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge](https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge)" /> \</p>
 
-\<p align="center">   \<b>A lightweight Minecraft AFK bot built with JavaScript and Mineflayer.\</b>   \<br>   Automatically connects to a Minecraft server and performs random movements to keep the character active. \</p>
+# ⛏️ Minecraft AFK Bot
+
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-Runtime-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Mineflayer](https://img.shields.io/badge/Mineflayer-2.37.1-green?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge)
+
+**A lightweight Minecraft AFK bot built with JavaScript and Mineflayer.**
+
+Automatically connects to a Minecraft server and performs random movements to keep the character active.
 
 ---
 
