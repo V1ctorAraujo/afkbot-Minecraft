@@ -1,8 +1,5 @@
 # ⛏️ Minecraft AFK Bot
 
-
-# ⛏️ Minecraft AFK Bot
-
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-Runtime-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Mineflayer](https://img.shields.io/badge/Mineflayer-2.37.1-green?style=for-the-badge)
