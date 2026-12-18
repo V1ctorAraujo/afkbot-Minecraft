@@ -12,7 +12,6 @@
 
 Automatically connects to a Minecraft server and performs random movements to keep the character active.
 
----
 
 ## 📖 About
 
