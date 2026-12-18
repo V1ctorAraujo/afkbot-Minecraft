@@ -1,5 +1,18 @@
 {
-	"ip":"ipdoservidor.mc",
-	"port": "portadoservidor",
-	"name": "afkbot"
+  "server": {
+    "ip": "your-server-ip",
+    "port": 25565,
+    "version": "auto"
+  },
+  "bot": {
+    "username": "AFK_Bot",
+    "autoReconnect": true,
+    "autoRespawn": true
+  },
+  "movement": {
+    "enabled": true,
+    "randomMovement": true,
+    "cameraRotation": true,
+    "minInterval": 3000,
+    "maxInterval": 10000
 }
