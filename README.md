@@ -131,8 +131,14 @@ Always respect the rules and policies of the Minecraft servers you connect to.
 
 ---
 
-\<p align="center">
-&#x20; Made with 💜 and JavaScript.
-&#x20; \<br>
-&#x20; ⭐ If you like this project, consider giving it a star!
-\</p>
+
+---
+
+<div align="center">
+
+### Made with 💜 and JavaScript.
+
+⭐ If you like this project, consider giving it a star!
+
+</div>
+
