@@ -1,3 +1,4 @@
+
 {
   "server": {
     "ip": "vanthexismc.minecraft.ceu.gg",
@@ -7,12 +8,15 @@
   "bot": {
     "username": "AFK_Bot",
     "autoReconnect": true,
-    "autoRespawn": true
+    "autoRespawn": true,
+    "reconnectDelay": 5000
   },
   "movement": {
     "enabled": true,
-    "randomMovement": true,
     "cameraRotation": true,
-    "minInterval": 3000,
-    "maxInterval": 10000
+    "minDuration": 1000,
+    "maxDuration": 3000,
+    "minInterval": 2000,
+    "maxInterval": 5000
+  }
 }
