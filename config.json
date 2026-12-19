@@ -1,22 +1,21 @@
 
 {
   "server": {
-    "ip": "vanthexismc.minecraft.ceu.gg",
-    "port": 20294,
-    "version": "auto"
+    "ip": "Ipdoseuservidor.gg",
+    "port": 25565,
+    "version": "26.1"
   },
   "bot": {
     "username": "AFK_Bot",
     "autoReconnect": true,
     "autoRespawn": true,
     "reconnectDelay": 5000
-  },
-  "movement": {
-    "enabled": true,
-    "cameraRotation": true,
-    "minDuration": 1000,
-    "maxDuration": 3000,
-    "minInterval": 2000,
-    "maxInterval": 5000
   }
 }
+
+#Não Troque a Versão do Version
+
+Plugins Obrigatorios
+ViaVersion
+viarewind
+viaBackWards
