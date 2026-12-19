@@ -65,6 +65,8 @@ Open `config.json` and configure your server information:
   "port": 25565,
   "name": "afkbot"
 }
+
+#Install Plugins ViaVersion, ViaRewind, Viabackwards if your Version is above 26.1
 ```
 
 ### 5. Start the bot
