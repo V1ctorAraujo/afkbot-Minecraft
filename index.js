@@ -1,57 +1,123 @@
-const mineflayer = require('mineflayer')
+
+const mineflayer = require('mineflayer');
 const fs = require('fs');
-let rawdata = fs.readFileSync('config.json');
-let data = JSON.parse(rawdata);
-var lasttime = -1;
-var moving = 0;
-var connected = 0;
-var actions = [ 'forward', 'back', 'left', 'right']
-var lastaction;
-var pi = 3.14159;
-var moveinterval = 2; // 2 second movement interval
-var maxrandom = 5; // 0-5 seconds added to movement interval (randomly)
-var host = data["ip"];
-var username = data["name"]
-var bot = mineflayer.createBot({
-  host: host,
-  username: username
-});
-function getRandomArbitrary(min, max) {
-       return Math.random() * (max - min) + min;
 
-}
-bot.on('login',function(){
-	console.log("Logged In")
-});
-bot.on('time', function() {
-    if (connected <1) {
-        return;
-    }
-    if (lasttime<0) {
-        lasttime = bot.time.age;
-    } else {
-        var randomadd = Math.random() * maxrandom * 20;
-        var interval = moveinterval*20 + randomadd;
-        if (bot.time.age - lasttime > interval) {
-            if (moving == 1) {
-                bot.setControlState(lastaction,false);
-                moving = 0;
-                lasttime = bot.time.age;
-            } else {
-                var yaw = Math.random()*pi - (0.5*pi);
-                var pitch = Math.random()*pi - (0.5*pi);
-                bot.look(yaw,pitch,false);
-                lastaction = actions[Math.floor(Math.random() * actions.length)];
-                bot.setControlState(lastaction,true);
-                moving = 1;
-                lasttime = bot.time.age;
-                bot.activateItem();
-            }
+const config = JSON.parse(
+    fs.readFileSync('./config.json', 'utf8')
+);
+
+const server = config.server;
+const settings = config.bot;
+
+let bot;
+let reconnectTimer = null;
+let shuttingDown = false;
+
+const actions = ['forward', 'back', 'left', 'right'];
+
+let movementInterval = null;
+let currentAction = null;
+
+function createBot() {
+    console.log(`[AFK] Conectando em ${server.ip}...`);
+
+    bot = mineflayer.createBot({
+        host: server.ip,
+        port: server.port || 25565,
+        username: settings.username,
+        version: server.version === 'auto' ? false : server.version
+    });
+
+    bot.once('login', () => {
+        console.log('[AFK] Login realizado!');
+    });
+
+    bot.once('spawn', () => {
+        console.log('[AFK] Bot entrou no mundo!');
+
+        if (settings.autoRespawn) {
+            bot.on('death', () => {
+                console.log('[AFK] Bot morreu. Aguardando respawn...');
+
+                setTimeout(() => {
+                    if (bot && bot.player) {
+                        bot.respawn();
+                    }
+                }, 1000);
+            });
         }
+
+        startMovement();
+    });
+
+    bot.on('end', () => {
+        console.log('[AFK] Conexão encerrada.');
+        stopMovement();
+
+        if (settings.autoReconnect && !shuttingDown) {
+            reconnectTimer = setTimeout(() => {
+                createBot();
+            }, settings.reconnectDelay || 5000);
+        }
+    });
+
+    bot.on('error', (error) => {
+        console.log('[AFK] Erro:', error.message);
+    });
+
+    bot.on('kicked', (reason) => {
+        console.log('[AFK] Expulso do servidor:', reason);
+    });
+}
+
+function startMovement() {
+    stopMovement();
+
+    movementInterval = setInterval(() => {
+        if (!bot || !bot.entity || bot.isSleeping) return;
+
+        if (currentAction) {
+            bot.setControlState(currentAction, false);
+            currentAction = null;
+            return;
+        }
+
+        currentAction = actions[
+            Math.floor(Math.random() * actions.length)
+        ];
+
+        bot.setControlState(currentAction, true);
+
+    }, 2000 + Math.random() * 5000);
+}
+
+function stopMovement() {
+    if (movementInterval) {
+        clearInterval(movementInterval);
+        movementInterval = null;
     }
+
+    if (bot && currentAction) {
+        bot.setControlState(currentAction, false);
+    }
+
+    currentAction = null;
+}
+
+process.on('SIGINT', () => {
+    console.log('\n[AFK] Encerrando bot...');
+
+    shuttingDown = true;
+    stopMovement();
+
+    if (reconnectTimer) {
+        clearTimeout(reconnectTimer);
+    }
+
+    if (bot && typeof bot.quit === 'function') {
+    bot.quit('Encerrando bot');
+}
+    process.exit(0);
 });
 
-bot.on('spawn',function() {
-    connected=1;
-});
-
+createBot();
