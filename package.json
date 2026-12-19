@@ -1,20 +1,27 @@
 
 {
-  "name": "vanthexis-afk-bot",
-  "version": "1.0.0",
-  "description": "Minecraft AFK Bot for VanthexisMC",
+  "name": "afk_bot",
+  "version": "1.1.0",
+  "description": "Minecraft AFK Bot powered by Mineflayer",
   "main": "index.js",
+  "type": "commonjs",
   "scripts": {
     "start": "node index.js",
     "dev": "node --watch index.js",
+    "check": "node --check index.js",
     "update": "npm update"
   },
-  "dependencies": {
-    "mineflayer": "latest",
-    "minecraft-protocol": "latest",
-    "minecraft-data": "latest"
-  },
+  "keywords": [
+    "minecraft",
+    "afk",
+    "mineflayer",
+    "bot"
+  ],
+  "license": "MIT",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mineflayer": "latest"
   }
 }
