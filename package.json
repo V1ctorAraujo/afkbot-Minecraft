@@ -1,16 +1,20 @@
+
 {
-  "name": "afkbot",
+  "name": "vanthexis-afk-bot",
   "version": "1.0.0",
-  "description": "",
+  "description": "Minecraft AFK Bot for VanthexisMC",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "update": "npm update"
   },
-  "author": "DuGue Dark",
-  "license": "ISC",
   "dependencies": {
-    "config": "^3.3.3",
-    "fs": "0.0.1-security",
-    "mineflayer": "^2.37.1"
+    "mineflayer": "latest",
+    "minecraft-protocol": "latest",
+    "minecraft-data": "latest"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }
