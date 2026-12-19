@@ -1,46 +1,64 @@
 # ⛏️ Minecraft AFK Bot
 
+<div align="center">
+
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-Runtime-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Mineflayer](https://img.shields.io/badge/Mineflayer-2.37.1-green?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge)
+![Node.js](https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Mineflayer](https://img.shields.io/badge/Mineflayer-Latest-green?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.0.0-8A2BE2?style=for-the-badge)
 
-**A lightweight Minecraft AFK bot built with JavaScript and Mineflayer.**
+**A lightweight and automated Minecraft AFK bot built with JavaScript and Mineflayer.**
 
-Automatically connects to a Minecraft server and performs random movements to keep the character active.
+Automatically connects to Minecraft servers, performs random movements, handles respawning, and reconnects after unexpected disconnections.
 
+</div>
+
+---
 
 ## 📖 About
 
-**Minecraft AFK Bot** is a simple automation project developed in JavaScript using [Mineflayer](https://github.com/PrismarineJS/mineflayer).
+**Minecraft AFK Bot** is a lightweight automation project developed using JavaScript, Node.js, and [Mineflayer](https://github.com/PrismarineJS/mineflayer).
 
-The bot connects to a Minecraft server and periodically performs randomized actions, helping keep the character active without requiring constant manual input.
+Designed to keep a Minecraft character active, the bot connects to a configured server and performs randomized movements automatically.
+
+Its configuration is managed through an external JSON file, making customization simple and straightforward.
 
 ## ✨ Features
 
-- 🤖 Automatic server connection.
+- 🤖 Automatic Minecraft server connection.
 - 🚶 Random movement in four directions.
 - 🎲 Randomized movement intervals.
-- 👀 Random camera rotation.
-- 🖱️ Automatic item activation.
+- 🔄 Automatic reconnection after disconnections.
+- ❤️ Automatic respawning after death.
 - ⚙️ External JSON configuration.
+- 🔌 Custom server address and port.
 - 💻 Lightweight Node.js application.
 
 ## 🛠️ Technologies
 
-| Technology | Purpose                   |
-| ---------- | ------------------------- |
+| Technology | Purpose |
+|---|---|
 | JavaScript | Main programming language |
-| Node.js    | JavaScript runtime        |
-| Mineflayer | Minecraft bot framework   |
-| JSON       | Configuration management  |
+| Node.js | JavaScript runtime |
+| Mineflayer | Minecraft bot framework |
+| Minecraft Protocol | Server communication |
+| JSON | Configuration management |
+
+## 📋 Requirements
+
+Before installing, make sure you have:
+
+- [Node.js](https://nodejs.org/) (20 or newer).
+- [Git](https://git-scm.com/).
+- A Minecraft Java Edition server.
+- npm (included with Node.js).
 
 ## 📥 Installation
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/V1ctorAraujo/afkbot-Minecraft
+git clone https://github.com/V1ctorAraujo/afkbot-Minecraft.git
 ```
 
 ### 2. Enter the project directory
@@ -54,45 +72,76 @@ cd afkbot-Minecraft
 ```bash
 npm install
 ```
-### 4. Install Plugins Obligatory
-ViaVersion, 
-ViaRewind,
-Viabackwards
-if your Version is above 26.1 
 
-### 5. Configure the bot
+### 4. Configure the bot
 
 Open `config.json` and configure your server information:
 
 ```json
 {
-  "ip": "your-server-ip",
-  "port": 25565,
-  "name": "afkbot"
+  "server": {
+    "ip": "your-server-address",
+    "port": 25565,
+    "version": "auto"
+  },
+  "bot": {
+    "username": "AFK_Bot",
+    "autoReconnect": true,
+    "autoRespawn": true,
+    "reconnectDelay": 5000
+  }
 }
-
 ```
 
-### 6. Start the bot
+### 5. Start the bot
 
 ```bash
-npm start or node index.js
+npm start
+```
+
+Alternatively:
+
+```bash
+node index.js
 ```
 
 ## ⚙️ Configuration
 
-| Parameter | Description                                             |
-| --------- | ------------------------------------------------------- |
-| `ip`      | Minecraft server address                                |
-| `port`    | Server port (currently not read by the connection code) |
-| `name`    | Bot username                                            |
+The bot uses `config.json` to manage its connection and behavior.
 
-**Note:** The current `index.js` does not pass the configured port to Mineflayer, so the connection uses its default port.
+### Server settings
+
+| Parameter | Description | Default |
+|---|---|---|
+| `ip` | Minecraft server address | Required |
+| `port` | Minecraft server port | `25565` |
+| `version` | Minecraft protocol version | `auto` |
+
+### Bot settings
+
+| Parameter | Description | Default |
+|---|---|---|
+| `username` | Bot's Minecraft username | `AFK_Bot` |
+| `autoReconnect` | Enables automatic reconnection | `true` |
+| `autoRespawn` | Enables automatic respawning | `true` |
+| `reconnectDelay` | Delay before reconnecting (ms) | `5000` |
+
+## 🔌 Server Compatibility
+
+For servers running newer Minecraft versions, protocol compatibility may require additional server-side plugins.
+
+Recommended plugins:
+
+- [ViaVersion](https://modrinth.com/plugin/viaversion)
+- [ViaBackwards](https://modrinth.com/plugin/viabackwards)
+- [ViaRewind](https://modrinth.com/plugin/viarewind)
+
+**Important:** Plugin requirements depend on the server version and the protocol used by the bot. These plugins must be installed on the server, not in the bot's Node.js project.
 
 ## 📂 Project Structure
 
 ```text
-afkbot_Minecraft/
+afkbot-Minecraft/
 │
 ├── index.js
 ├── config.json
@@ -104,29 +153,33 @@ afkbot_Minecraft/
 
 ## 🔄 How It Works
 
-1. Reads the server configuration from `config.json`.
-2. Connects to the Minecraft server.
-3. Waits for the bot to spawn.
+1. Reads server and bot settings from `config.json`.
+2. Establishes a connection to the Minecraft server.
+3. Waits until the bot successfully spawns.
 4. Selects a random movement direction.
-5. Rotates the camera randomly.
-6. Activates the selected movement.
-7. Repeats the process using randomized intervals.
+5. Performs randomized movements.
+6. Automatically handles death and respawning.
+7. Attempts to reconnect after unexpected disconnections.
 
 ## 🚀 Deployment
 
-The repository includes a `Procfile`:
+The project includes a `Procfile` for compatible worker-based hosting platforms.
 
 ```text
-worker: node index.js
+worker: npm start
 ```
 
-This allows compatible hosting platforms to recognize the application as a worker process.
+To deploy, use a hosting platform that supports persistent Node.js processes.
+
+**Note:** Free hosting platforms may have execution limits, inactivity policies, or sleeping restrictions.
 
 ## ⚠️ Disclaimer
 
 This project is intended for educational purposes and personal use.
 
-Always respect the rules and policies of the Minecraft servers you connect to.
+- Server compatibility depends on the installed Minecraft protocol libraries.
+- Server authentication requirements may apply.
+- Always respect the rules and policies of the Minecraft servers you connect to.
 
 ## 👨‍💻 Author
 
@@ -137,9 +190,6 @@ Always respect the rules and policies of the Minecraft servers you connect to.
 
 ---
 
-
----
-
 <div align="center">
 
 ### Made with 💜 and JavaScript.
@@ -147,4 +197,3 @@ Always respect the rules and policies of the Minecraft servers you connect to.
 ⭐ If you like this project, consider giving it a star!
 
 </div>
-
