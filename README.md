@@ -54,8 +54,13 @@ cd afkbot-Minecraft
 ```bash
 npm install
 ```
+### 4. Install Plugins Obligatory
+ViaVersion, 
+ViaRewind,
+Viabackwards
+if your Version is above 26.1 
 
-### 4. Configure the bot
+### 5. Configure the bot
 
 Open `config.json` and configure your server information:
 
@@ -66,10 +71,9 @@ Open `config.json` and configure your server information:
   "name": "afkbot"
 }
 
-#Install Plugins ViaVersion, ViaRewind, Viabackwards if your Version is above 26.1
 ```
 
-### 5. Start the bot
+### 6. Start the bot
 
 ```bash
 npm start or node index.js
