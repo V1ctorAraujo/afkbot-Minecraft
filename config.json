@@ -13,9 +13,4 @@
   }
 }
 
-#Não Troque a Versão do Version
-
-Plugins Obrigatorios
-ViaVersion
-viarewind
-viaBackWards
+#Install Plugins ViaVersion, ViaRewind, Viabackwards if your Version is above 26.1
