@@ -40,13 +40,13 @@ The bot connects to a Minecraft server and periodically performs randomized acti
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/V1ctorAraujo/afkbot_Minecraft.git
+git clone https://github.com/V1ctorAraujo/afkbot-Minecraft
 ```
 
 ### 2. Enter the project directory
 
 ```bash
-cd afkbot_Minecraft
+cd afkbot-Minecraft
 ```
 
 ### 3. Install dependencies
@@ -70,7 +70,7 @@ Open `config.json` and configure your server information:
 ### 5. Start the bot
 
 ```bash
-npm start
+npm start or node index.js
 ```
 
 ## ⚙️ Configuration
